@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Defect Causal Analysis Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SOFTWARE QUALITY ANALYTICS</p>
+      <h1>Defect Causal Analysis Dashboard</h1>
+      <p class="subtitle">Explore defect patterns, identify root causes and prioritize improvements.</p>
+    </div>
+    <span class="status"><span class="dot"></span> Sample data loaded</span>
+  </header>
+
+  <main class="container">
+    <section class="toolbar panel">
+      <div class="upload-wrap">
+        <label for="fileInput" class="file-label">Import CSV / JSON</label>
+        <input id="fileInput" type="file" accept=".csv,.json">
+        <button id="sampleBtn" class="button secondary">Load sample data</button>
+      </div>
+      <div class="filters">
+        <label>Severity
+          <select id="severityFilter">
+            <option value="All">All severities</option>
+            <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+          </select>
+        </label>
+        <label>From date <input type="date" id="fromDate"></label>
+        <label>To date <input type="date" id="toDate"></label>
+        <button id="resetBtn" class="button secondary">Reset filters</button>
+      </div>
+      <p class="hint">Expected fields: severity, category, root_cause, date. CSV and JSON files are supported.</p>
+    </section>
+
+    <section class="metrics" id="metrics">
+      <article class="metric panel"><span>Total defects</span><strong id="totalMetric">—</strong><small>In selected data</small></article>
+      <article class="metric panel"><span>Top defect category</span><strong id="topMetric">—</strong><small>Most frequent category</small></article>
+      <article class="metric panel"><span>Critical + High</span><strong id="highMetric">—</strong><small>Priority defects</small></article>
+      <article class="metric panel"><span>Top category share</span><strong id="shareMetric">—</strong><small>Of selected defects</small></article>
+    </section>
+
+    <section class="grid-two">
+      <article class="panel chart-panel">
+        <div class="section-heading"><div><p class="eyebrow">80/20 ANALYSIS</p><h2>Pareto chart</h2></div><span class="tag">Frequency + cumulative %</span></div>
+        <p class="description">Categories are sorted from most to least frequent to highlight the vital few defect sources.</p>
+        <div class="chart-box"><canvas id="paretoChart"></canvas></div>
+      </article>
+      <article class="panel chart-panel">
+        <div class="section-heading"><div><p class="eyebrow">SEVERITY OVERVIEW</p><h2>Defect severity</h2></div></div>
+        <p class="description">Distribution of critical, high, medium and low defects.</p>
+        <div class="chart-box"><canvas id="severityChart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="panel fishbone-panel">
+      <div class="section-heading"><div><p class="eyebrow">ROOT-CAUSE EXPLORATION</p><h2>Ishikawa (fishbone) diagram</h2></div>
+        <label class="category-select">Category
+          <select id="categorySelect"></select>
+        </label>
+      </div>
+      <p class="description">Select a defect category to view its recorded causes grouped into common cause areas.</p>
+      <div class="fishbone-scroll">
+        <div class="fishbone" id="fishbone">
+          <div class="spine"></div><div class="fish-head" id="fishHead">Defect</div>
+          <div class="bones" id="bones"></div>
+        </div>
+      </div>
+      <p class="hint">Cause areas shown: Methods, Machines/Tools, Materials/Data and Manpower/People. Update the sample data to use your own root-cause labels.</p>
+    </section>
+
+    <section class="panel insights-panel">
+      <div class="section-heading"><div><p class="eyebrow">ACTIONABLE SUMMARY</p><h2>Quality insights & recommendations</h2></div></div>
+      <div id="insights" class="insights"></div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="section-heading"><div><p class="eyebrow">RECORDS</p><h2>Defect data</h2></div><button id="exportBtn" class="button">Export filtered CSV</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Date</th><th>Severity</th><th>Category</th><th>Root cause</th></tr></thead><tbody id="dataTable"></tbody></table></div>
+      <p class="hint" id="recordCount"></p>
+    </section>
+    <footer>Defect Causal Analysis Dashboard · Demonstration project · Sample data is generated and is not connected to a live defect tracker.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+date,severity,category,root_cause
+2026-11-01,High,UI defects,Inconsistent design guidelines
+2026-11-02,Medium,UI defects,Insufficient review
+2026-11-03,High,UI defects,Outdated UI components
+2026-11-04,Critical,Integration,API contract mismatch
+2026-11-05,High,Integration,Missing interface validation
+2026-11-06,Medium,Integration,Test environment configuration
+2026-11-07,Low,Performance,Inefficient database query
+2026-11-08,High,Performance,Resource configuration
+2026-11-09,Medium,Performance,Limited load testing
+2026-11-10,Critical,Functional,Incomplete requirements
+2026-11-11,High,Functional,Missing test cases
+2026-11-12,Medium,Functional,Unclear acceptance criteria
+2026-11-13,Low,Security,Outdated dependency
+2026-11-14,High,Security,Insufficient security review
+2026-11-15,Medium,UI defects,Browser compatibility
+2026-11-16,Low,Functional,Data validation gap
+2026-11-17,High,Integration,Incomplete integration tests
+2026-11-18,Medium,Performance,Inefficient database query
+2026-11-19,Low,UI defects,Inconsistent design guidelines
+2026-11-20,Critical,Security,Access control configuration
